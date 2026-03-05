@@ -58,3 +58,23 @@ if __name__ == "__main__":
     print("- Tapez '=' pour voir le résultat")
     print("- Tapez 'C' pour remettre à zéro")
     print("- Tapez 'q' pour quitter\n")
+
+    while True:
+        print(f"\n[ ÉCRAN : {app.display} ]")
+        user_input = input("-> ").strip()
+
+        if user_input.lower() == 'q':
+            break
+            
+        if user_input.upper() == 'C':
+            app.input('C')
+            continue
+            
+        if user_input in ['+', '-', '*', '/', '=']:
+            app.input(user_input)
+        else:
+            try:
+                float(user_input)
+                app.input(user_input)
+            except ValueError:
+                print("Erreur : Entrée invalide.")
